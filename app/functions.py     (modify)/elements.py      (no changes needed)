@@ -1,0 +1,27 @@
+def cache_data(func):
+    def wrapper(*args, **kwargs):
+        if 'cache' not in st.session_state:
+            st.session_state.cache = {}
+        if args in st.session_state.cache:
+            return st.session_state.cache[args]
+        result = func(*args, **kwargs)
+        st.session_state.cache[args] = result
+        return result
+    return wrapper
+
+@st.cache_data
+def fetch_data():
+    # Simulate data fetching
+    return {"data": "some data"}
+
+@cache_data
+def process_data(input_data):
+    # Simulate data processing
+    return input_data.upper()
+
+def get_user_specific_data(user_id):
+    if 'user_data' not in st.session_state:
+        st.session_state.user_data = {}
+    if user_id not in st.session_state.user_data:
+        st.session_state.user_data[user_id] = fetch_data()
+    return st.session_state.user_data[user_id]

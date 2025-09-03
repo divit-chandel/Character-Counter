@@ -1,0 +1,12 @@
+def get_description_data():
+    if 'description_data' not in st.session_state:
+        st.session_state.description_data = fetch_description_data()
+    return st.session_state.description_data
+
+@st.cache_data
+def fetch_description_data():
+    # Simulate a data fetching process
+    return "This is the description of the app."
+
+description_data = get_description_data()
+st.write(description_data)

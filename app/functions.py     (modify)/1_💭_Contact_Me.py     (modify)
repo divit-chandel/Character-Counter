@@ -1,0 +1,55 @@
+def cache_data(func):
+    return st.cache_data(func)
+
+@cache_data
+def fetch_data():
+    # Your data fetching logic here
+    pass
+
+def get_user_data():
+    if 'user_data' not in st.session_state:
+        st.session_state.user_data = {}
+    return st.session_state.user_data
+
+def update_user_data(key, value):
+    st.session_state.user_data[key] = value
+
+# Other functions that utilize cached data and session state
+
+# Example function
+@cache_data
+def compute_heavy_task(param):
+    # Your heavy computation logic here
+    pass
+
+# Ensure to call get_user_data() and update_user_data() where necessary
+
+
+import streamlit as st
+from app.functions import fetch_data, get_user_data, update_user_data
+
+def main():
+    data = fetch_data()
+    user_data = get_user_data()
+
+    # Your app logic here
+    if st.button('Update'):
+        update_user_data('key', 'value')
+
+if __name__ == "__main__":
+    main()
+
+
+import streamlit as st
+from app.functions import fetch_data, get_user_data, update_user_data
+
+def main():
+    data = fetch_data()
+    user_data = get_user_data()
+
+    # Your app logic here
+    if st.button('Update'):
+        update_user_data('key', 'value')
+
+if __name__ == "__main__":
+    main()
